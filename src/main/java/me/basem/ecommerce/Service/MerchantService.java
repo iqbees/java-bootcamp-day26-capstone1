@@ -14,7 +14,6 @@ import java.util.List;
 public class MerchantService {
 
     private final ProductService productService;
-    private final MerchantService merchantService;
     private final MerchantStockService merchantStockService;
     private final List<Merchant> merchants = new ArrayList<>();
 
@@ -66,7 +65,7 @@ public class MerchantService {
             return -2;
         }
 
-        Merchant merchant = merchantService.getMerchantById(merchantId);
+        Merchant merchant = getMerchantById(merchantId);
 
         if (merchant == null) {
             return -3;
