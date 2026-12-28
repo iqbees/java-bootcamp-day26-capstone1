@@ -47,4 +47,13 @@ public class MerchantStockService {
         }
         return null;
     }
+
+    public MerchantStock getMerchantStockById(String id) {
+        for (MerchantStock merchantStock : merchantStocks) {
+            if (merchantStock.getId().equals(id)) {
+                return merchantStock;
+            }
+        }
+        return null;
+    }
 }

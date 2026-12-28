@@ -60,4 +60,27 @@ public class ProductController {
 
         return ResponseEntity.status(400).body(new ApiResponse("Product not found with that ID"));
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<Product>> searchProducts(@RequestParam(defaultValue = "") String keyword,
+                                                        @RequestParam(defaultValue = "0") double minPrice,
+                                                        @RequestParam(defaultValue = "1000000") double maxPrice) {
+        return ResponseEntity.status(200).body(productService.searchProducts(keyword, minPrice, maxPrice));
+    }
+
+    @GetMapping("/best-sellers")
+    public ResponseEntity<List<Product>> getBestSellers() {
+        return ResponseEntity.status(200).body(productService.getBestSellers());
+    }
+
+    @GetMapping("/similar/{productId}")
+    public ResponseEntity<?> getSimilarProducts(@PathVariable String productId) {
+        List<Product> products = productService.getSimilarProducts(productId);
+
+        if (products == null) {
+            return ResponseEntity.status(400).body(new ApiResponse("Product not found"));
+        }
+
+        return ResponseEntity.status(200).body(products);
+    }
 }
