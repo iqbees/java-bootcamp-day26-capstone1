@@ -1,6 +1,8 @@
 package me.basem.ecommerce.Model;
 
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -17,6 +19,7 @@ public class MerchantStock {
     @NotEmpty(message = "Merchant ID should be not empty")
     private String merchantId;
 
-    @NotEmpty(message = "Stock should be not empty")
+    @NotNull(message = "Stock should be not null")
+    @PositiveOrZero(message = "Stock should be zero or more")
     private Integer stock;
 }

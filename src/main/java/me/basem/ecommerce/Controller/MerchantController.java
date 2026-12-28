@@ -78,7 +78,7 @@ public class MerchantController {
         }
 
         if (status == -4) {
-            return ResponseEntity.status(400).body(new ApiResponse("Merchant stock not found"));
+            return ResponseEntity.status(400).body(new ApiResponse("Merchant does not sell this product"));
         }
 
         return ResponseEntity.status(200).body(new ApiResponse("Product restocked successfully"));
