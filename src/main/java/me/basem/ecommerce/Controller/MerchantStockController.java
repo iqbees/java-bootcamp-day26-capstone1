@@ -30,8 +30,13 @@ public class MerchantStockController {
             return ResponseEntity.status(400).body(new ApiResponse(message));
         }
 
-        merchantStockService.addMerchantStock(merchantStock);
-        return ResponseEntity.status(200).body(new ApiResponse("Merchant stock added successfully"));
+        boolean isAdded = merchantStockService.addMerchantStock(merchantStock);
+
+        if (isAdded) {
+            return ResponseEntity.status(200).body(new ApiResponse("Merchant stock added successfully"));
+        }
+
+        return ResponseEntity.status(400).body(new ApiResponse("Stock should be more than 10 at the start"));
     }
 
     @PutMapping("/update/{id}")

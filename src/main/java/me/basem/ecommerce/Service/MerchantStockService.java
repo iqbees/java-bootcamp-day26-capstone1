@@ -15,8 +15,14 @@ public class MerchantStockService {
         return merchantStocks;
     }
 
-    public void addMerchantStock(MerchantStock merchantStock) {
+    public boolean addMerchantStock(MerchantStock merchantStock) {
+        // Stock has to be more than 10 at the start
+        if (merchantStock.getStock() <= 10) {
+            return false;
+        }
+
         merchantStocks.add(merchantStock);
+        return true;
     }
 
     public boolean updateMerchantStock(String id, MerchantStock merchantStock) {
